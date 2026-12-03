@@ -1,6 +1,7 @@
 <div class="article col col-8 push-2 col-d-12 push-d-0">
   <div class="article__inner">
     <div class="article__content">
+      {% if post.layout != "micro" %}
       <h2 class="article__title">
         {% if post.layout == "post" %}
         <a href="{{ post.url | prepend: site.baseurl }}"
@@ -12,13 +13,28 @@
         ></a>
         {% endif %}
       </h2>
+      {% endif %}
+
+      {% if post.layout == "micro" %}
+      <div class="article__excerpt">{{ post.content }}</div>
+      {% endif %}
 
       <div class="article__meta">
+        {% if post.layout == "micro" %}
+        <a href="{{ post.url | prepend: site.baseurl }}"
+          ><time
+            class="article__date"
+            datetime="{{ post.date | date_to_xmlschema }}"
+            >{{ post.date | date_to_long_string }}</time
+          ></a
+        >
+        {% else %}
         <time
           class="article__date"
           datetime="{{ post.date | date_to_xmlschema }}"
           >{{ post.date | date_to_long_string }}</time
         >
+        {% endif %}
         {% if post.layout == "post" %} –
         <span class="article__minutes"
           >{% assign words = post.content | number_of_words %} {% if words < 360
@@ -28,10 +44,12 @@
         {% endif %}
       </div>
 
+      {% if post.layout != "micro" %}
       <div class="article__excerpt">
         {% if post.layout == "post" %} {{ post.description }} {% elsif
         post.layout == "link_post" %} {{ post.content }} {% endif %}
       </div>
+      {% endif %}
 
       {% if post.layout == "link_post" %}
       <div class="article__meta">

@@ -24,7 +24,7 @@ permalink: /tags/
                     <h2 id="{{ tag | cgi_escape }}">{{ tag }}</h2>
                     <ul class="archive-posts-list">
                         {% for post in site.tags[tag] %}
-                        <li><a href="{{ site.baseurl }}{{ post.url }}" rel="bookmark" title="Permanent Link to {{ site.baseurl }}{{ post.url }}">{{ post.title }}</a> <span class="archive-meta"> — <time class="published" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time></span></li>
+                        <li><a href="{{ site.baseurl }}{{ post.url }}" rel="bookmark" title="Permanent Link to {{ site.baseurl }}{{ post.url }}">{% include post-title.html post=post %}</a> <span class="archive-meta"> — <time class="published" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time></span></li>
                         {% endfor %}
                     </ul>
                     <p><a href="#top" class="archive-top-link" title="Back to Top">Return to top</a></p>
