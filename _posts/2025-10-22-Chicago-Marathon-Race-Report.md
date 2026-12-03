@@ -84,3 +84,4 @@ One more family sighting right before mile 26, stick with a jog up Mount Rooseve
 _Hard not to enjoy it when your in the finish chute on Columbus Ave._
 
 That feeling goes away once you get your free beer, grab your gear, and find your friends and family again but I would be lying if I said it's still not sitting in the back of my mind. There is for sure some unfinished business I have on this course and someday in the future it's going to be dealt with. But for now I get to call myself a two-time marathoner and live to run another day.
+
