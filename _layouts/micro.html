@@ -1,0 +1,31 @@
+---
+layout: default
+---
+
+<!-- begin note -->
+<div class="container">
+  <article class="post post--micro">
+    <div class="post__content">{{ content }}</div>
+
+    <div class="post__meta">
+      <a href="{{ page.url | prepend: site.baseurl }}" class="post__permalink"
+        ><time class="post__date" datetime="{{ page.date | date_to_xmlschema }}"
+          >{{ page.date | date_to_long_string }}</time
+        ></a
+      >
+    </div>
+
+    <div class="post__bottom">
+      {% if page.tags.size >= 1 %}
+      <div class="post__tags">
+        {% for tag in page.tags %}
+        <a href="{{ site.baseurl }}/tags/#{{ tag }}" class="post__tag"
+          >{{ tag }}</a
+        >
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </article>
+</div>
+<!-- end note -->

@@ -3,8 +3,9 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+  {% if page.layout == "micro" %}{% capture page_title %}{% include post-title.html post=page %}{% endcapture %}{% else %}{% assign page_title = page.title %}{% endif %}
   <title>
-    {% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}
+    {% if page_title != "" and page_title %}{{ page_title }}{% else %}{{ site.title }}{% endif %}
   </title>
   <meta
     name="description"
@@ -21,7 +22,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{% if page.url == "/" %}{{ site.title }}{%
-  else %}{{ page.title }} – {{ site.title }}{% endif %}"> <meta
+  else %}{{ page_title }} – {{ site.title }}{% endif %}"> <meta
   name="twitter:description" content="{% if page.url == "/" %}{{
   site.description | strip_html | xml_escape }}{% elsif page.description %}{{
   page.description | strip_html | xml_escape }}{% else %}{{ page.excerpt |
@@ -31,7 +32,7 @@
 
   <!-- Facebook OpenGraph -->
   <meta property="og:title" content="{% if page.url == "/" %}{{ site.title }} –
-  {{ page.title }}{% else %}{{ page.title }} – {{ site.title }}{% endif %}" />
+  {{ page.title }}{% else %}{{ page_title }} – {{ site.title }}{% endif %}" />
   <meta property="og:description" content="{% if page.url == "/" %}{{
   site.description | strip_html | xml_escape }}{% elsif page.description %}{{
   page.description | strip_html | xml_escape }}{% else %}{{ page.excerpt |

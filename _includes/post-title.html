@@ -1,0 +1,17 @@
+{%- comment -%}
+  A post's title for lists and feeds. Notes (layout: micro) have none, so they use their
+  first words, or the date when the note starts with an image. Usage:
+  {% include post-title.html post=post %}
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- comment -%} Jekyll derives a title from the filename, so a note always has one; ignore it. {%- endcomment -%}
+{%- if p.layout != "micro" and p.title -%}
+  {{- p.title -}}
+{%- else -%}
+  {%- assign words = p.content | strip_html | strip_newlines | strip -%}
+  {%- if words == "" -%}
+    {{- p.date | date: "%B %-d, %Y" -}}
+  {%- else -%}
+    {{- words | truncatewords: 8, "…" -}}
+  {%- endif -%}
+{%- endif -%}
