@@ -50,3 +50,19 @@ jobs:
           files: "**/*.{markdown,md,html}"
           config: .vscode/cspell.json
           incremental_files_only: false
+  validate_images:
+    name: Validate Images
+    runs-on: ubuntu-latest
+    steps:
+      - name: ✅ Checkout Repo
+        uses: actions/checkout@v7
+
+      # Commits made through the GitHub API skip the pre-commit hook, so check here too.
+      - name: 🖼️ WebP only under images/
+        run: |
+          found=$(find images -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \))
+          if [ -n "$found" ]; then
+            echo "Images must be WebP. Convert these with ./scripts/optimize-images.sh:"
+            echo "$found" | while read -r f; do echo "::error file=$f::Not WebP: $f"; done
+            exit 1
+          fi
