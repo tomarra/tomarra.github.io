@@ -23,7 +23,7 @@ All images live in `images/` (root-level) or `images/posts/` (post images).
 **Reference images in posts using the `.webp` extension:**
 
 ```markdown
-![Alt text]({{site.baseurl}}/images/posts/my_photo.webp)
+![Alt text](/images/posts/my_photo.webp)
 ```
 
 **To bulk-convert images manually** (e.g. if hooks aren't installed):
