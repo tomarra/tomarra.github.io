@@ -78,6 +78,12 @@ defaults:
 include:
   - _pages
 
+# Repo files that aren't part of the site.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - scripts
+
 sass:
   sass_dir: _sass
   style: compressed
