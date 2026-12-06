@@ -5,6 +5,7 @@
 # Usage: ruby scripts/link-report.rb lychee/out.json lychee/issue.md
 
 require "json"
+require "time"
 
 input, output = ARGV.fetch(0), ARGV.fetch(1)
 report = JSON.parse(File.read(input))
@@ -50,7 +51,7 @@ unless links.empty?
 end
 
 body << "\n<details><summary>Machine-readable report</summary>\n\n"
-body << "```json\n#{JSON.generate({ "version" => 1, "total" => report["total"], "links" => links })}\n```\n\n</details>\n"
+body << "```json\n#{JSON.generate({ "version" => 1, "checked_at" => Time.now.utc.iso8601, "total" => report["total"], "links" => links })}\n```\n\n</details>\n"
 
 File.write(output, body)
 puts links.size

@@ -56,5 +56,7 @@ jobs:
               gh issue create --title "Link Checker Report" --label report --label "automated issue" --body-file lychee/issue.md
             fi
           elif [ -n "$current" ]; then
+            # The body records the clean run too, so tools can tell when the checker last ran.
+            gh issue edit "$current" --body-file lychee/issue.md
             gh issue close "$current" --comment "No broken links in the [latest run]($RUN_URL)."
           fi
