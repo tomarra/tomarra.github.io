@@ -30,13 +30,24 @@ jobs:
         uses: actions/checkout@v7
 
       - name: 💎 Setup Ruby
-        uses: ruby/setup-ruby@v1
+        # The same pinned release as the deploy workflow, so this check builds what deploy builds.
+        # https://github.com/ruby/setup-ruby/releases/tag/v1.207.0
+        uses: ruby/setup-ruby@4a9ddd6f338a97768b8006bf671dfbad383215f4
         with:
           ruby-version: "3.3"
           bundler-cache: true
 
       - name: 🛠️ Jekyll Build
-        run: bundle exec jekyll build
+        run: |
+          set -o pipefail
+          bundle exec jekyll build --strict_front_matter 2>&1 | tee build.log
+        env:
+          JEKYLL_ENV: production
+
+      # Jekyll prints errors to the log only; this puts them on the file and line in the PR.
+      - name: 📝 Annotate Build Errors
+        if: failure()
+        run: ruby scripts/annotate-build-errors.rb build.log
   validate_spelling:
     name: Validate Spelling
     runs-on: ubuntu-latest
