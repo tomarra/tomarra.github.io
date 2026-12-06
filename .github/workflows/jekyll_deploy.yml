@@ -14,6 +14,11 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Hourly, so a post merged with a future date goes live once that time passes. The build is
+  # skipped unless a post came due in the last few hours.
+  schedule:
+    - cron: "5 * * * *"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -27,8 +32,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # On the hourly schedule, rebuild only when a future-dated post has come due.
+  due:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Check for posts that came due
+        id: check
+        run: ruby scripts/posts-due.rb | tee /dev/stderr | grep "^publish=" >> "$GITHUB_OUTPUT"
+
   # Build job
   build:
+    needs: due
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.due.outputs.publish == 'true') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
