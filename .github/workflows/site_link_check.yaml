@@ -28,14 +28,35 @@ jobs:
         uses: lycheeverse/lychee-action@v2.9.0
         with:
           fail: false
-          args: --cache --max-cache-age 1d --verbose --root-dir . --accept 200,401,403,429,503,520 './**/*.md' './**/*.html'
+          format: json
+          output: ./lychee/out.json
+          # Posts and pages only: the templates hold Liquid, not links lychee can follow.
+          args: --cache --max-cache-age 1d --verbose --root-dir . --accept 200,401,403,429,503,520 './_posts/*.md' './_pages/*.md'
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
 
-      - name: 🎟️ Create Issue From File
-        if: steps.lychee.outputs.exit_code != 0
-        uses: peter-evans/create-issue-from-file@v6
-        with:
-          title: Link Checker Report
-          content-filepath: ./lychee/out.md
-          labels: report, automated issue
+      # One rolling "Link Checker Report" issue: updated while links are broken, closed when none are.
+      # The body ends with the links as JSON, which Masthead reads.
+      - name: 🎟️ Update the Report Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          broken=$(ruby scripts/link-report.rb lychee/out.json lychee/issue.md)
+          open=$(gh issue list --state open --label "automated issue" --search 'in:title "Link Checker Report"' --json number --jq '.[].number')
+          current=$(echo "$open" | head -n 1)
+          # Older duplicates from before this issue was kept up to date.
+          for number in $(echo "$open" | tail -n +2); do
+            gh issue close "$number" --comment "Superseded by #$current."
+          done
+          if [ "$broken" -gt 0 ]; then
+            if [ -n "$current" ]; then
+              gh issue edit "$current" --body-file lychee/issue.md
+            else
+              gh issue create --title "Link Checker Report" --label report --label "automated issue" --body-file lychee/issue.md
+            fi
+          elif [ -n "$current" ]; then
+            # The body records the clean run too, so tools can tell when the checker last ran.
+            gh issue edit "$current" --body-file lychee/issue.md
+            gh issue close "$current" --comment "No broken links in the [latest run]($RUN_URL)."
+          fi
