@@ -12,10 +12,8 @@ layout: default
       >
       –
       <span class="post__minutes"
-        >{% assign words = page.content | number_of_words %} {% if words < 360
-        %} 1 min read {% else %} {{ words | divided_by:180 }} min read {% endif
-        %}
-      </span>
+        >{% include read-time.html content=page.content %}</span
+      >{% include updated-date.html post=page class="post__date" %}
     </div>
   </div>
 

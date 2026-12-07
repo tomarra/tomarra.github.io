@@ -1,0 +1,11 @@
+{%- comment -%}
+  " – Updated <date>" for a post edited after it went live. Write `last_modified_at` with its
+  offset (`2026-12-06 10:15:00 -0600`): YAML reads a bare time as UTC, unlike Jekyll's `date`.
+  Usage: {% include updated-date.html post=page class="post__date" %}
+{%- endcomment -%}
+{%- if include.post.last_modified_at %}
+      – Updated
+      <time class="{{ include.class }}" datetime="{{ include.post.last_modified_at | date_to_xmlschema }}"
+        >{{ include.post.last_modified_at | date_to_long_string }}</time
+      >
+{%- endif -%}

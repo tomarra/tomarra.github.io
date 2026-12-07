@@ -1,0 +1,6 @@
+{%- comment -%}
+  A post's read time: under 360 words is 1 min, otherwise words ÷ 180. Masthead's ReadingStats
+  uses the same rule. Usage: {% include read-time.html content=post.content %}
+{%- endcomment -%}
+{%- assign words = include.content | number_of_words -%}
+{%- if words < 360 -%}1 min read{%- else -%}{{ words | divided_by: 180 }} min read{%- endif -%}
