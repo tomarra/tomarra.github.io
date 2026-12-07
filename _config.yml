@@ -71,6 +71,8 @@ permalink: /:year/:month/:day/:title:output_ext
 plugins:
   - jekyll-paginate
   - jekyll-sitemap
+  # A post or page can list old URLs under `redirect_from:`, so its slug or date can change.
+  - jekyll-redirect-from
 
 paginate: 10
 paginate_path: "/page/:num"
