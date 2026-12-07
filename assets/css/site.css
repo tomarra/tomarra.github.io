@@ -1,0 +1,7 @@
+---
+# The site's styles as one file, for tools such as Masthead's preview: the web font, then the
+# same compiled main.scss head.html inlines into every page.
+sitemap: false
+---
+@import url("{{ site.font_stylesheet }}");
+{% capture styles %}{% include main.scss %}{% endcapture %}{{ styles | scssify }}
