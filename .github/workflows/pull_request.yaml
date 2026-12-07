@@ -77,3 +77,13 @@ jobs:
             echo "$found" | while read -r f; do echo "::error file=$f::Not WebP: $f"; done
             exit 1
           fi
+  validate_posts:
+    name: Validate Posts
+    runs-on: ubuntu-latest
+    steps:
+      - name: ✅ Checkout Repo
+        uses: actions/checkout@v7
+
+      # Layout, date, tags, title and link_url, and that every image a post names exists.
+      - name: 📝 Check Posts
+        run: ruby scripts/validate-posts.rb
