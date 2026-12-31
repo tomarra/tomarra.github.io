@@ -9,6 +9,8 @@ image: "/images/curling_slide.webp"
 
 [**Tom's Resume**](/assets/Tom_Arra_Resume.pdf)
 
+[**Tom's Resume (abridged)**](/assets/Tom_Arra_Resume_Abridged.pdf)
+
 # Tom's Gear
 
 _Laptop_ - MacBook Pro - M3 Pro
